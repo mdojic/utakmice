@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoEgg App — Color Palette</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #F5F1EC;
+      color: #1C2D2A;
+      padding: 40px 32px;
+    }
+    h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .subtitle { font-size: 13px; color: #6B7B78; margin-bottom: 40px; }
+
+    section { margin-bottom: 40px; }
+    h2 { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+         color: #6B7B78; margin-bottom: 14px; border-bottom: 1px solid #A0B5B0; padding-bottom: 6px; }
+
+    .swatches { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    .swatch {
+      width: 160px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+    }
+    .swatch-color {
+      height: 80px;
+    }
+    .swatch-info {
+      background: #fff;
+      padding: 10px 12px;
+    }
+    .swatch-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+    .swatch-hex  { font-size: 11px; color: #6B7B78; font-family: "Courier New", monospace; }
+    .swatch-role { font-size: 11px; color: #A0B5B0; margin-top: 2px; }
+
+    /* Alert swatches are wider to show the label */
+    .alert-swatches { display: flex; flex-wrap: wrap; gap: 16px; }
+    .alert-swatch {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+      min-width: 300px;
+    }
+    .alert-dot {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .alert-label { font-size: 13px; font-weight: 600; }
+    .alert-trigger { font-size: 11px; color: #6B7B78; margin-top: 2px; }
+    .alert-hex { font-size: 11px; font-family: "Courier New", monospace; color: #A0B5B0; }
+
+    /* Dark mode preview */
+    .dark-preview {
+      background: #0F1F1C;
+      border-radius: 16px;
+      padding: 24px;
+      display: flex; flex-wrap: wrap; gap: 12px;
+    }
+    .dark-swatch {
+      border-radius: 10px;
+      overflow: hidden;
+      width: 140px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.4);
+    }
+    .dark-swatch-color { height: 64px; }
+    .dark-swatch-info { background: #1A2E2A; padding: 8px 10px; }
+    .dark-swatch-name { font-size: 12px; font-weight: 600; color: #C8EDE4; }
+    .dark-swatch-hex  { font-size: 10px; color: #6DCFBC; font-family: "Courier New", monospace; }
+
+    /* Mock phone card */
+    .phone-preview {
+      display: flex; gap: 24px; flex-wrap: wrap; margin-top: 12px;
+    }
+    .phone {
+      width: 200px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .phone-top { background: #1D6A5B; padding: 16px 14px 12px; color: white; }
+    .phone-title { font-size: 11px; opacity: 0.8; }
+    .phone-heading { font-size: 17px; font-weight: 700; }
+    .phone-body { background: #F5F1EC; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .egg-card { background: white; border-radius: 12px; padding: 12px; }
+    .egg-card-name { font-size: 13px; font-weight: 700; color: #1C2D2A; }
+    .egg-card-sub  { font-size: 10px; color: #6B7B78; margin: 2px 0 8px; }
+    .progress-bar  { height: 6px; border-radius: 3px; background: #C8EDE4; }
+    .progress-fill { height: 100%; border-radius: 3px; background: #1D6A5B; }
+    .btn { display: inline-block; background: #1D6A5B; color: white; font-size: 10px;
+           font-weight: 600; padding: 6px 12px; border-radius: 20px; margin-top: 8px; }
+
+    .egg-card.warn .progress-fill { background: #D4870A; }
+    .egg-card.warn .btn { background: #D4870A; }
+
+    .egg-card.critical .progress-fill { background: #C2521A; }
+    .egg-card.critical .btn { background: #C2521A; }
+
+    .egg-card.depleted .progress-fill { background: #B3261E; width: 2% !important; }
+    .egg-card.depleted .btn { background: #B3261E; }
+  </style>
+</head>
+<body>
+
+  <h1>EcoEgg App — Color Palette</h1>
+  <p class="subtitle">Light mode · Material 3 · Flutter seed: #1D6A5B</p>
+
+  <!-- CORE PALETTE -->
+  <section>
+    <h2>Core Palette</h2>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1D6A5B;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Deep Teal</div>
+          <div class="swatch-hex">#1D6A5B</div>
+          <div class="swatch-role">Primary</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#C8EDE4;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Mint Foam</div>
+          <div class="swatch-hex">#C8EDE4</div>
+          <div class="swatch-role">Primary Container</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#4A7C6F;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Stone Green</div>
+          <div class="swatch-hex">#4A7C6F</div>
+          <div class="swatch-role">Secondary</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F5F1EC; border: 1px solid #e0dbd4;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Linen Cream</div>
+          <div class="swatch-hex">#F5F1EC</div>
+          <div class="swatch-role">Background</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FFFFFF; border: 1px solid #e0dbd4;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Pure White</div>
+          <div class="swatch-hex">#FFFFFF</div>
+          <div class="swatch-role">Surface / Cards</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1C2D2A;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Charcoal Slate</div>
+          <div class="swatch-hex">#1C2D2A</div>
+          <div class="swatch-role">Primary Text</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#6B7B78;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Warm Grey</div>
+          <div class="swatch-hex">#6B7B78</div>
+          <div class="swatch-role">Secondary Text</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#A0B5B0;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Sage Border</div>
+          <div class="swatch-hex">#A0B5B0</div>
+          <div class="swatch-role">Dividers / Outlines</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALERT COLORS -->
+  <section>
+    <h2>Alert Semantic Colors</h2>
+    <div class="alert-swatches">
+      <div class="alert-swatch">
+        <div class="alert-dot" style="background:#1D6A5B;"></div>
+        <div>
+          <div class="alert-label">Normal</div>
+          <div class="alert-trigger">≥ 10 washes remaining</div>
+          <div class="alert-hex">#1D6A5B — Deep Teal</div>
+        </div>
+      </div>
+      <div class="alert-swatch">
+        <div class="alert-dot" style="background:#D4870A;"></div>
+        <div>
+          <div class="alert-label">Low Stock</div>
+          <div class="alert-trigger">&lt; 10 washes — one-time alert</div>
+          <div class="alert-hex">#D4870A — Amber</div>
+        </div>
+      </div>
+      <div class="alert-swatch">
+        <div class="alert-dot" style="background:#C2521A;"></div>
+        <div>
+          <div class="alert-label">Critical</div>
+          <div class="alert-trigger">&lt; 5 washes — every wash</div>
+          <div class="alert-hex">#C2521A — Burnt Sienna</div>
+        </div>
+      </div>
+      <div class="alert-swatch">
+        <div class="alert-dot" style="background:#B3261E;"></div>
+        <div>
+          <div class="alert-label">Depleted</div>
+          <div class="alert-trigger">0 washes — mandatory block</div>
+          <div class="alert-hex">#B3261E — Terracotta Red</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UI PREVIEW -->
+  <section>
+    <h2>Live UI Preview — Egg Card States</h2>
+    <div class="phone-preview">
+
+      <div class="phone">
+        <div class="phone-top">
+          <div class="phone-title">My EcoEggs</div>
+          <div class="phone-heading">Good shape</div>
+        </div>
+        <div class="phone-body">
+          <div class="egg-card">
+            <div class="egg-card-name">Morning Fresh</div>
+            <div class="egg-card-sub">45 / 70 washes used · 25 left</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:64%;"></div></div>
+            <div class="btn">+ Add Wash</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone">
+        <div class="phone-top" style="background:#D4870A;">
+          <div class="phone-title">My EcoEggs</div>
+          <div class="phone-heading">Running low</div>
+        </div>
+        <div class="phone-body">
+          <div class="egg-card warn">
+            <div class="egg-card-name">Morning Fresh</div>
+            <div class="egg-card-sub">62 / 70 washes used · 8 left ⚠️</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:89%;"></div></div>
+            <div class="btn">+ Add Wash</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone">
+        <div class="phone-top" style="background:#C2521A;">
+          <div class="phone-title">My EcoEggs</div>
+          <div class="phone-heading">Critical!</div>
+        </div>
+        <div class="phone-body">
+          <div class="egg-card critical">
+            <div class="egg-card-name">Morning Fresh</div>
+            <div class="egg-card-sub">67 / 70 washes used · 3 left 🔴</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:96%;"></div></div>
+            <div class="btn">+ Add Wash</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone">
+        <div class="phone-top" style="background:#B3261E;">
+          <div class="phone-title">My EcoEggs</div>
+          <div class="phone-heading">Depleted</div>
+        </div>
+        <div class="phone-body">
+          <div class="egg-card depleted">
+            <div class="egg-card-name">Morning Fresh</div>
+            <div class="egg-card-sub">70 / 70 washes used · 0 left ❌</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+            <div class="btn">+ Add Wash</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DARK MODE -->
+  <section>
+    <h2>Dark Mode Palette</h2>
+    <div class="dark-preview">
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:#0F1F1C;"></div>
+        <div class="dark-swatch-info">
+          <div class="dark-swatch-name">Deep Forest</div>
+          <div class="dark-swatch-hex">#0F1F1C</div>
+        </div>
+      </div>
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:#1A2E2A;"></div>
+        <div class="dark-swatch-info">
+          <div class="dark-swatch-name">Dark Surface</div>
+          <div class="dark-swatch-hex">#1A2E2A</div>
+        </div>
+      </div>
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:#6DCFBC;"></div>
+        <div class="dark-swatch-info">
+          <div class="dark-swatch-name">Bright Teal</div>
+          <div class="dark-swatch-hex">#6DCFBC</div>
+        </div>
+      </div>
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:#003730;"></div>
+        <div class="dark-swatch-info">
+          <div class="dark-swatch-name">On-Primary</div>
+          <div class="dark-swatch-hex">#003730</div>
+        </div>
+      </div>
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:#005045;"></div>
+        <div class="dark-swatch-info">
+          <div class="dark-swatch-name">Primary Container</div>
+          <div class="dark-swatch-hex">#005045</div>
+        </div>
+      </div>
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:#C8EDE4;"></div>
+        <div class="dark-swatch-info">
+          <div class="dark-swatch-name">On Container</div>
+          <div class="dark-swatch-hex">#C8EDE4</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
